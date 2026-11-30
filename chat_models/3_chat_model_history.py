@@ -36,4 +36,10 @@ while True:
 
 
 print("----Message History----")
-print("//n", history)
+for message in history:
+    if message.type == 'system':
+        continue
+    elif message.type == 'human':
+        print(f"You : {message.content.strip()}")
+    else:
+        print(f"AI : {message.content.strip()}")
