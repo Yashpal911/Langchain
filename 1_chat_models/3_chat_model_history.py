@@ -2,7 +2,7 @@ import time
 from langchain_ollama import ChatOllama
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 
-llm = ChatOllama(model='qwen3:1.7b')
+llm = ChatOllama(model='deepseek-r1:1.5b')
 
 def time_function(func):
     def wrapper(*arg, **kwarg):
@@ -23,10 +23,10 @@ history.append(system_message)
 def chat(query):
     history.append(HumanMessage(content=query))
 
-    result = llm.invoke(history).content
-    history.append(AIMessage(content = result))
+    response = llm.invoke(history).content
+    history.append(AIMessage(content = response))
     
-    print("AI Message: ", result)
+    print("AI Message: ", response)
 
 while True:
     query = input("Your Message: ")
