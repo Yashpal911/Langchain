@@ -14,14 +14,18 @@ template = [
 ]
 
 
-
 prompt = ChatPromptTemplate.from_messages(template)
 
-chain = prompt | llm
+formatted_prompt = RunnableLambda(lambda x: prompt.format_prompt(**x))
+invoke_model = RunnableLambda(lambda x: llm.invoke(x.to_messages()))
+parse_output = RunnableLambda(lambda x: x.content)
+
+# chain = RunnableSequence(first=formatted_prompt, middle=[invoke_model], last=parse_output)
+chain = formatted_prompt | invoke_model | parse_output
 
 result = chain.invoke({
     'jokes' : genre,
     'number' : number
 })
 
-print(result.content)
+print(result)
