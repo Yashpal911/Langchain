@@ -3,8 +3,8 @@ from dotenv import load_dotenv
 import os
 
 load_dotenv()
-
-llm_model = os.getenv("model")
+# os.getenv(if present:"model", if not then use default: "ollama:deepseek-r1:1.5b")
+llm_model = os.getenv("model", "ollama:deepseek-r1:1.5b")
 
 llm = init_chat_model(model=llm_model)
 
