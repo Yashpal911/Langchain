@@ -65,3 +65,5 @@ while True:
 
     # Print final response
     print("\nAgent:", history[-1].content)
+
+print(history)
