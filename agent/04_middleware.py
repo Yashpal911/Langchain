@@ -1,7 +1,7 @@
 import os
 from langchain.chat_models import init_chat_model
 from langchain.agents import create_agent
-from langchain.agents.middleware import SummarizationMiddleware
+from langchain.agents.middleware import SummarizationMiddleware, PIIMiddleware
 from dotenv import load_dotenv
 
 load_dotenv(override=True)
@@ -18,6 +18,8 @@ agent = create_agent(
         trigger=('messages', 4),
         keep=('messages', 2)
     ),
+    PIIMiddleware("credit_card" , strategy = 'mask'),
+    PIIMiddleware("email" , strategy = 'redact')
     ]
 )
 
